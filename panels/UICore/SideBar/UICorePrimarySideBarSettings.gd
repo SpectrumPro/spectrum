@@ -53,7 +53,7 @@ func _ready() -> void:
 ## Sets the side bar
 func set_side_bar(p_side_bar: UICorePrimarySideBar) -> void:
 	table.clear()
-	settings_manager_view.reset()
+	settings_manager_view.clear()
 	_table_rows.clear()
 	
 	_signal_group.disconnect_object(_side_bar)
@@ -83,7 +83,7 @@ func _update_selection() -> void:
 	if table.is_any_selected():
 		settings_manager_view.set_manager(_table_rows.left(table.get_selected_row()).get_settings())
 	else:
-		settings_manager_view.reset()
+		settings_manager_view.clear()
 	
 	open_tab_button.set_disabled(not table.is_any_selected())
 	delete_tab_button.set_disabled(not table.is_any_selected())
