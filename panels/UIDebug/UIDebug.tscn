@@ -186,6 +186,14 @@ text = "Prompt ObjectPicker_gbc_class"
 layout_mode = 2
 text = "Prompt ObjectPicker_class"
 
+[node name="PromptUIDataInput" type="Button" parent="VBoxContainer/PanelContainer/HBoxContainer/ScrollContainer/GridContainer" unique_id=514572143]
+layout_mode = 2
+text = "Prompt: UIDataInput"
+
+[node name="PromptUIDataInputMuiltiParam" type="Button" parent="VBoxContainer/PanelContainer/HBoxContainer/ScrollContainer/GridContainer" unique_id=1886207435]
+layout_mode = 2
+text = "Prompt: UIDataInput multi param"
+
 [node name="Output" type="CodeEdit" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=772936095]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -295,6 +303,8 @@ text = "Send"
 [connection signal="pressed" from="VBoxContainer/PanelContainer/HBoxContainer/ScrollContainer/GridContainer/ObjectSelector_gbc_object" to="." method="_on_object_selector_gbc_object_pressed"]
 [connection signal="pressed" from="VBoxContainer/PanelContainer/HBoxContainer/ScrollContainer/GridContainer/ObjectSelector_gbc_class" to="." method="_on_object_selector_gbc_class_pressed"]
 [connection signal="pressed" from="VBoxContainer/PanelContainer/HBoxContainer/ScrollContainer/GridContainer/ObjectSelector_class" to="." method="_on_object_picker_class_pressed"]
+[connection signal="pressed" from="VBoxContainer/PanelContainer/HBoxContainer/ScrollContainer/GridContainer/PromptUIDataInput" to="." method="_on_prompt_ui_data_input_pressed"]
+[connection signal="pressed" from="VBoxContainer/PanelContainer/HBoxContainer/ScrollContainer/GridContainer/PromptUIDataInputMuiltiParam" to="." method="_on_prompt_ui_data_input_muilti_param_pressed"]
 [connection signal="pressed" from="VBoxContainer/PanelContainer2/ScrollContainer/HBoxContainer/SendMessage" to="." method="_on_send_message_to_server_pressed"]
 
 [editable path="VBoxContainer/PanelMenuBar"]

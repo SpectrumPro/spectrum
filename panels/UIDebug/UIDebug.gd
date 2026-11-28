@@ -231,3 +231,70 @@ func _on_object_picker_class_pressed() -> void:
 			set_output(p_class)
 		)
 	)
+
+
+func _on_prompt_ui_data_input_pressed() -> void:
+	Popups.show_data_input(
+		self, 
+		Data.Type.STRING, 
+		"", 
+		"Choose Data.Type"
+	).then(func (p_type: String):
+		var data_type: int = Data.Type.get(p_type, -1)
+		
+		if data_type == -1:
+			var valid_entrys: String = "\n".join(Data.Type.keys())
+			set_output("Invalid DataType, choose: \n" + valid_entrys)
+			return
+		
+		await get_tree().process_frame
+		
+		Popups.show_data_input(
+			self, 
+			data_type as Data.Type, 
+			type_convert("", Data.custom_type_map[data_type]), 
+			"DEBUG: DataInput"
+		).then(func (p_return_value: Variant):
+			set_output(p_return_value)
+		)
+	)
+
+
+func _on_prompt_ui_data_input_muilti_param_pressed() -> void:
+	Popups.show_data_input(
+		self, 
+		Data.Type.STRING, 
+		"", 
+		"Choose Data.Type"
+	).then(func (p_type: String):
+		var data_type: int = Data.Type.get(p_type, -1)
+		
+		if data_type == -1:
+			var valid_entrys: String = "\n".join(Data.Type.keys())
+			set_output("Invalid DataType, choose: \n" + valid_entrys)
+			return
+		
+		## TODO: delete me after fixing signal disconnection bug in Interface.show_window_popup
+		await get_tree().process_frame
+		
+		Popups.show_data_input(
+			self,
+			Data.Type.INT,
+			1, 
+			"Choose Num Params",
+		).then(func (p_num_params: int):
+			
+			## TODO: delete me after fixing signal disconnection bug in Interface.show_window_popup
+			await get_tree().process_frame
+			
+			Popups.show_data_input(
+				self, 
+				data_type as Data.Type, 
+				type_convert("", Data.custom_type_map[data_type]), 
+				"DEBUG: DataInput",
+				p_num_params
+			).then(func (p_return_value: Variant):
+				set_output(p_return_value)
+			)
+		)
+	)
