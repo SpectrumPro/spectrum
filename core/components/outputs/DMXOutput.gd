@@ -29,6 +29,7 @@ func _init(p_uuid: String = UUID.v4(), ...p_args: Array[Variant]) -> void:
 	
 	_set_name("DMXOutput")
 	_set_class_name("DMXOutput")
+	_set_child_type(ChildManager.ChildType.EXCLUSIVE)
 	
 	_settings.register_custom_panel("ConnectionStatusPanel", preload("res://components/SettingsManagerCustomPanels/DMXOutputStatusDisplay.tscn"), "set_output")
 	_settings.register_setting("AutoStart", Data.Type.BOOL, set_auto_start, get_auto_start, [auto_start_changed])

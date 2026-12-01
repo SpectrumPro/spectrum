@@ -111,7 +111,8 @@ func _init(p_uuid: String = UUID.v4(), ...p_args: Array[Variant]) -> void:
 		cues_added,
 		cues_removed,
 		EngineComponent,
-		Cue
+		Cue,
+		ChildManager.ChildType.EXCLUSIVE
 	))
 
 

@@ -44,6 +44,12 @@ var _cid: int = -1
 ## The SettingsManager
 var _settings: SettingsManager = SettingsManager.new()
 
+## The GBC Compatable object that parents this object. Variable name can be arbitrary.
+var _parent_object: EngineComponent
+
+## The ChildType for this object. Variable name can be arbitrary.
+var _child_type: ChildManager.ChildType = ChildManager.ChildType.NONE_EXCLUSIVE
+
 
 ## init
 func _init(p_uuid: String = UUID.v4(), ...p_args: Array[Variant]) -> void:
@@ -131,6 +137,16 @@ func get_class_tree() -> Array[String]:
 ## Gets the settings manager
 func get_settings() -> SettingsManager:
 	return _settings
+
+
+## Returns the parent object that parents this object
+func get_parent_object() -> EngineComponent:
+	return _parent_object
+
+
+## Returns the ChildType of this object
+func get_child_type() -> ChildManager.ChildType:
+	return _child_type
 
 
 ## Gets the CID
@@ -221,6 +237,11 @@ func _set_name(p_name: String, p_no_signal: bool = false) -> void:
 func _set_class_name(p_class_name: String) -> void:
 	_class_tree.append(p_class_name)
 	_class_name = p_class_name
+
+
+## Sets the ChildType for this object
+func _set_child_type(p_child_type: ChildManager.ChildType) -> void:
+	_child_type = p_child_type
 
 
 ## Internal: Sets user meta

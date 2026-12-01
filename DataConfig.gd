@@ -32,6 +32,7 @@ var config: Dictionary[String, Variant] = {
 			ComponentDB.components_removed,
 			EngineComponent,
 			EngineComponent, 
+			ChildManager.ChildType.NONE_EXCLUSIVE
 		)),
 		"NetworkItem": GBCIndexConfig.new(NetworkItem, NetworkDB, NetworkClassList, ChildManager.new(
 			Network,
@@ -46,7 +47,8 @@ var config: Dictionary[String, Variant] = {
 			NetworkDB.components_added,
 			NetworkDB.components_removed,
 			NetworkItem,
-			NetworkItem
+			NetworkItem,
+			ChildManager.ChildType.NONE_EXCLUSIVE
 		))
 	}
 }

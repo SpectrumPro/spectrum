@@ -59,7 +59,8 @@ func _init(p_uuid: String = UUID.v4(), ...p_args: Array[Variant]) -> void:
 		outputs_added,
 		outputs_removed,
 		EngineComponent,
-		DMXOutput
+		DMXOutput,
+		ChildManager.ChildType.EXCLUSIVE
 	))
 	
 	_settings.add_child_manager("Fixtures", ChildManager.new(
@@ -76,6 +77,7 @@ func _init(p_uuid: String = UUID.v4(), ...p_args: Array[Variant]) -> void:
 		fixtures_removed,
 		EngineComponent,
 		DMXFixture,
+		ChildManager.ChildType.NONE_EXCLUSIVE
 	))
 
 

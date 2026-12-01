@@ -41,6 +41,7 @@ func _init(p_uuid: String = UUID.v4(), ...p_args: Array[Variant]) -> void:
 	
 	_set_name("DataContainer")
 	_set_class_name("DataContainer")
+	_set_child_type(ChildManager.ChildType.EXCLUSIVE)
 	
 	_settings.register_networked_callbacks({
 		"items_stored": _store_items,
