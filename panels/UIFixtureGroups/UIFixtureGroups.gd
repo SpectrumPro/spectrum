@@ -21,6 +21,7 @@ func _ready() -> void:
 	super._ready()
 	
 	_component_manager.set_new_button(%NewComponent)
+	_component_manager.set_add_button(%AddComponent)
 	_component_manager.set_delete_button(%DeleteComponent)
 	_component_manager.set_duplicate_button(%DuplicateComponent)
 	_component_manager.set_view_mode_button(%ViewModeButton)
