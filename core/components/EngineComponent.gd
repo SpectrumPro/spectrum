@@ -50,6 +50,9 @@ var _parent_objects: Set = Set.new(TYPE_OBJECT)
 ## The ChildType for this object. Variable name can be arbitrary.
 var _child_type: ChildManager.ChildType = ChildManager.ChildType.NONE_EXCLUSIVE
 
+## True if delete() had been called. Variable name can be arbitrary.
+var _is_deleted_requested: bool = false
+
 
 ## init
 func _init(p_uuid: String = UUID.v4(), ...p_args: Array[Variant]) -> void:
@@ -190,6 +193,11 @@ func get_all_user_meta() -> Dictionary:
 	return _user_meta
 
 
+## Returns true if delete() has been called and delete_requested has been emitted
+func is_delete_requested() -> bool:
+	return _is_deleted_requested
+
+
 ## Calls a method on the remote object.
 func rpc(p_method_name: String, p_args: Array = []) -> Promise:
 	return Network.send_command(_uuid, p_method_name, p_args)
@@ -202,6 +210,7 @@ func delete_rpc() -> void:
 
 ## Deletes this component localy, with out contacting the server. Usefull when handling server side delete requests
 func delete() -> void:
+	_is_deleted_requested = true
 	delete_requested.emit(self)
 	print(_uuid, " \"", _name, "\" Has had a delete request send. Currently has:", str(get_reference_count()), " refernces")
 

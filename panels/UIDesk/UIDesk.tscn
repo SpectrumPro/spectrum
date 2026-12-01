@@ -10,8 +10,6 @@
 [ext_resource type="Texture2D" uid="uid://bly6v8fqc5sdb" path="res://modules/Vertex/assets/icons/Panel.svg" id="6_u3w1e"]
 [ext_resource type="Texture2D" uid="uid://rqf8w11gk6ud" path="res://modules/Vertex/assets/icons/Edit.svg" id="7_tirx7"]
 [ext_resource type="Texture2D" uid="uid://1ha66l33ttxn" path="res://modules/Vertex/assets/icons/Copy.svg" id="8_eafht"]
-[ext_resource type="Texture2D" uid="uid://cawxywwrt8wr5" path="res://modules/Vertex/assets/icons/Arrow_upward.svg" id="9_i2hmx"]
-[ext_resource type="Texture2D" uid="uid://cv0titm4w4jp6" path="res://modules/Vertex/assets/icons/Arrow_downward.svg" id="10_ol5uu"]
 [ext_resource type="Script" uid="uid://b3irikla64343" path="res://panels/UIDesk/DrawGrid.gd" id="13_fr8l7"]
 [ext_resource type="PackedScene" uid="uid://b6eijsxlis7r3" path="res://modules/Vertex/components/SelectBox/SelectBox.tscn" id="15_u3w1e"]
 
@@ -41,7 +39,7 @@ corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
-[node name="UIDesk" type="PanelContainer" unique_id=726466003 node_paths=PackedStringArray("disable_on_deselect", "_select_box", "_container_node", "_area_indicator")]
+[node name="UIDesk" type="PanelContainer" unique_id=726466003]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -52,10 +50,6 @@ size_flags_vertical = 3
 theme = ExtResource("1_vopyx")
 theme_override_styles/panel = ExtResource("2_63t2f")
 script = ExtResource("2_j5yap")
-disable_on_deselect = [NodePath("VBoxContainer/PanelMenuBar/HBoxContainer/ScrollContainer/HBoxContainer/MainControls/HBoxContainer/Delete"), NodePath("VBoxContainer/PanelMenuBar/HBoxContainer/ScrollContainer/HBoxContainer/MainControls/HBoxContainer/Edit"), NodePath("VBoxContainer/PanelMenuBar/HBoxContainer/ScrollContainer/HBoxContainer/MainControls/HBoxContainer/Copy"), NodePath("VBoxContainer/PanelMenuBar/HBoxContainer/ScrollContainer/HBoxContainer/LayerControls/HBoxContainer/MoveUp"), NodePath("VBoxContainer/PanelMenuBar/HBoxContainer/ScrollContainer/HBoxContainer/LayerControls/HBoxContainer/MoveDown")]
-_select_box = NodePath("VBoxContainer/PanelContainer2/Container/SelectBox")
-_container_node = NodePath("VBoxContainer/PanelContainer2/Container")
-_area_indicator = NodePath("VBoxContainer/PanelContainer2/Container/AeraIndicator")
 
 [node name="Control" type="Control" parent="." unique_id=1185086691]
 layout_mode = 2
@@ -97,41 +91,39 @@ layout_mode = 2
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelMenuBar/HBoxContainer/ScrollContainer/HBoxContainer/MainControls" unique_id=1670985889]
 layout_mode = 2
 
-[node name="Add" type="Button" parent="VBoxContainer/PanelMenuBar/HBoxContainer/ScrollContainer/HBoxContainer/MainControls/HBoxContainer" unique_id=1463772490]
+[node name="AddContainer" type="Button" parent="VBoxContainer/PanelMenuBar/HBoxContainer/ScrollContainer/HBoxContainer/MainControls/HBoxContainer" unique_id=1463772490]
+unique_name_in_owner = true
 layout_mode = 2
+text = "Add Panel"
 icon = ExtResource("5_7kvcf")
 
-[node name="Delete" type="Button" parent="VBoxContainer/PanelMenuBar/HBoxContainer/ScrollContainer/HBoxContainer/MainControls/HBoxContainer" unique_id=952772769]
+[node name="DeleteContainer" type="Button" parent="VBoxContainer/PanelMenuBar/HBoxContainer/ScrollContainer/HBoxContainer/MainControls/HBoxContainer" unique_id=952772769]
+unique_name_in_owner = true
 layout_mode = 2
 disabled = true
 shortcut = SubResource("Shortcut_5ty2n")
+text = "Delete Panel"
 icon = ExtResource("6_74a5n")
 
-[node name="Edit" type="Button" parent="VBoxContainer/PanelMenuBar/HBoxContainer/ScrollContainer/HBoxContainer/MainControls/HBoxContainer" unique_id=1786878661]
+[node name="DuplicateContainer" type="Button" parent="VBoxContainer/PanelMenuBar/HBoxContainer/ScrollContainer/HBoxContainer/MainControls/HBoxContainer" unique_id=945286292]
+unique_name_in_owner = true
 layout_mode = 2
 disabled = true
-icon = ExtResource("7_tirx7")
-
-[node name="Copy" type="Button" parent="VBoxContainer/PanelMenuBar/HBoxContainer/ScrollContainer/HBoxContainer/MainControls/HBoxContainer" unique_id=945286292]
-layout_mode = 2
-disabled = true
+text = "Duplicate Panel"
 icon = ExtResource("8_eafht")
 
-[node name="LayerControls" type="PanelContainer" parent="VBoxContainer/PanelMenuBar/HBoxContainer/ScrollContainer/HBoxContainer" unique_id=1887424315]
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/PanelMenuBar/HBoxContainer/ScrollContainer/HBoxContainer" unique_id=1887424315]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelMenuBar/HBoxContainer/ScrollContainer/HBoxContainer/LayerControls" unique_id=720310641]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelMenuBar/HBoxContainer/ScrollContainer/HBoxContainer/PanelContainer" unique_id=720310641]
 layout_mode = 2
 
-[node name="MoveUp" type="Button" parent="VBoxContainer/PanelMenuBar/HBoxContainer/ScrollContainer/HBoxContainer/LayerControls/HBoxContainer" unique_id=805514821]
+[node name="EditContainer" type="Button" parent="VBoxContainer/PanelMenuBar/HBoxContainer/ScrollContainer/HBoxContainer/PanelContainer/HBoxContainer" unique_id=1786878661]
+unique_name_in_owner = true
 layout_mode = 2
 disabled = true
-icon = ExtResource("9_i2hmx")
-
-[node name="MoveDown" type="Button" parent="VBoxContainer/PanelMenuBar/HBoxContainer/ScrollContainer/HBoxContainer/LayerControls/HBoxContainer" unique_id=561548882]
-layout_mode = 2
-disabled = true
-icon = ExtResource("10_ol5uu")
+text = "Edit Container"
+icon = ExtResource("7_tirx7")
 
 [node name="EditControls" parent="VBoxContainer/PanelMenuBar/HBoxContainer" parent_id_path=PackedInt32Array(1545691271, 1200457394) index="2" unique_id=1876457925]
 show_edit = true
@@ -141,25 +133,21 @@ show_settings = true
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Container" type="Control" parent="VBoxContainer/PanelContainer2" unique_id=1935806246]
+[node name="SelectContainer" type="Control" parent="VBoxContainer/PanelContainer2" unique_id=641768568]
+z_index = 1
 layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-script = ExtResource("13_fr8l7")
-color = Color(0, 0, 0, 0.231373)
-grid_size = Vector2(80, 80)
-line_width = 2.28
-grid_mode = 1
 
-[node name="SelectBox" parent="VBoxContainer/PanelContainer2/Container" unique_id=935202614 node_paths=PackedStringArray("event_control") instance=ExtResource("15_u3w1e")]
+[node name="SelectBox" parent="VBoxContainer/PanelContainer2/SelectContainer" unique_id=935202614 node_paths=PackedStringArray("event_control") instance=ExtResource("15_u3w1e")]
+unique_name_in_owner = true
 visible = false
 layout_mode = 1
 size_flags_horizontal = 4
 size_flags_vertical = 4
 mouse_filter = 2
-event_control = NodePath("..")
+event_control = NodePath("../../ItemContainer")
 
-[node name="AeraIndicator" type="Panel" parent="VBoxContainer/PanelContainer2/Container" unique_id=2022778849]
+[node name="AeraIndicator" type="Panel" parent="VBoxContainer/PanelContainer2/SelectContainer" unique_id=2022778849]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -175,18 +163,27 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_u3w1e")
 
-[connection signal="pressed" from="VBoxContainer/PanelMenuBar/HBoxContainer/ScrollContainer/HBoxContainer/MainControls/HBoxContainer/Add" to="." method="_on_add_pressed"]
-[connection signal="pressed" from="VBoxContainer/PanelMenuBar/HBoxContainer/ScrollContainer/HBoxContainer/MainControls/HBoxContainer/Delete" to="." method="_on_delete_pressed"]
-[connection signal="pressed" from="VBoxContainer/PanelMenuBar/HBoxContainer/ScrollContainer/HBoxContainer/MainControls/HBoxContainer/Edit" to="." method="_on_edit_pressed"]
-[connection signal="pressed" from="VBoxContainer/PanelMenuBar/HBoxContainer/ScrollContainer/HBoxContainer/MainControls/HBoxContainer/Copy" to="." method="_on_copy_pressed"]
-[connection signal="pressed" from="VBoxContainer/PanelMenuBar/HBoxContainer/ScrollContainer/HBoxContainer/LayerControls/HBoxContainer/MoveUp" to="." method="_on_move_up_pressed"]
-[connection signal="pressed" from="VBoxContainer/PanelMenuBar/HBoxContainer/ScrollContainer/HBoxContainer/LayerControls/HBoxContainer/MoveDown" to="." method="_on_move_down_pressed"]
-[connection signal="gui_input" from="VBoxContainer/PanelContainer2/Container" to="." method="_on_container_gui_input"]
-[connection signal="gui_input" from="VBoxContainer/PanelContainer2/Container" to="VBoxContainer/PanelContainer2/Container/SelectBox" method="gui_input_callback"]
-[connection signal="mouse_entered" from="VBoxContainer/PanelContainer2/Container" to="." method="_on_container_mouse_entered"]
-[connection signal="mouse_exited" from="VBoxContainer/PanelContainer2/Container" to="." method="_on_container_mouse_exited"]
-[connection signal="resized" from="VBoxContainer/PanelContainer2/Container" to="." method="_on_container_resized"]
-[connection signal="pressed" from="VBoxContainer/PanelContainer2/Container/SelectBox" to="." method="_on_select_box_pressed"]
-[connection signal="released" from="VBoxContainer/PanelContainer2/Container/SelectBox" to="." method="_on_select_box_released"]
+[node name="ItemContainer" type="Control" parent="VBoxContainer/PanelContainer2" unique_id=1935806246]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("13_fr8l7")
+color = Color(0, 0, 0, 0.231373)
+grid_size = Vector2(80, 80)
+line_width = 2.28
+grid_mode = 1
+
+[connection signal="pressed" from="VBoxContainer/PanelMenuBar/HBoxContainer/ScrollContainer/HBoxContainer/MainControls/HBoxContainer/AddContainer" to="." method="_on_add_container_pressed"]
+[connection signal="pressed" from="VBoxContainer/PanelMenuBar/HBoxContainer/ScrollContainer/HBoxContainer/MainControls/HBoxContainer/DeleteContainer" to="." method="_on_delete_container_pressed"]
+[connection signal="pressed" from="VBoxContainer/PanelMenuBar/HBoxContainer/ScrollContainer/HBoxContainer/MainControls/HBoxContainer/DuplicateContainer" to="." method="_on_duplicate_container_pressed"]
+[connection signal="pressed" from="VBoxContainer/PanelMenuBar/HBoxContainer/ScrollContainer/HBoxContainer/PanelContainer/HBoxContainer/EditContainer" to="." method="_on_edit_container_pressed"]
+[connection signal="pressed" from="VBoxContainer/PanelContainer2/SelectContainer/SelectBox" to="." method="_on_select_box_pressed"]
+[connection signal="released" from="VBoxContainer/PanelContainer2/SelectContainer/SelectBox" to="." method="_on_select_box_released"]
+[connection signal="gui_input" from="VBoxContainer/PanelContainer2/ItemContainer" to="." method="_on_container_gui_input"]
+[connection signal="gui_input" from="VBoxContainer/PanelContainer2/ItemContainer" to="VBoxContainer/PanelContainer2/SelectContainer/SelectBox" method="gui_input_callback"]
+[connection signal="mouse_entered" from="VBoxContainer/PanelContainer2/ItemContainer" to="." method="_on_container_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/PanelContainer2/ItemContainer" to="." method="_on_container_mouse_exited"]
+[connection signal="resized" from="VBoxContainer/PanelContainer2/ItemContainer" to="." method="_on_container_resized"]
 
 [editable path="VBoxContainer/PanelMenuBar"]

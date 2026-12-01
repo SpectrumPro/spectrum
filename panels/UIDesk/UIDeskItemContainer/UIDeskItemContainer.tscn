@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://cebqk3au5iwx0"]
+
+[ext_resource type="Script" uid="uid://cj6rjtd8yhtck" path="res://panels/UIDesk/UIDeskItemContainer/UIDeskItemContainer.gd" id="1_svpnn"]
+[ext_resource type="Texture2D" uid="uid://bi6l77hvjlekh" path="res://modules/Vertex/assets/icons/Resize.svg" id="2_pm8p5"]
+[ext_resource type="FontFile" uid="uid://cn86ussko5res" path="res://modules/Vertex/assets/font/IntelOneMono-VariableFont_wght.ttf" id="3_fk6nq"]
+[ext_resource type="Texture2D" uid="uid://crmj60bu0s75m" path="res://modules/Vertex/assets/icons/Lock.svg" id="4_5e2ui"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q375a"]
+bg_color = Color(0.199988, 0.199988, 0.199988, 0.760784)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.27387273, 0.27387273, 0.2738728, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h550r"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.1148968, 0.11489681, 0.1148968, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="LabelSettings" id="LabelSettings_burcd"]
+font = ExtResource("3_fk6nq")
+outline_size = 1
+
+[node name="UIDeskItemContainer" type="Control" unique_id=755027490]
+custom_minimum_size = Vector2(20, 20)
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 160.0
+offset_bottom = 160.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_svpnn")
+
+[node name="HandleContainer" type="Control" parent="." unique_id=1644186540]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="Panel" parent="HandleContainer" unique_id=225963240]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 6
+theme_override_styles/panel = SubResource("StyleBoxFlat_q375a")
+
+[node name="Handle" type="TextureRect" parent="HandleContainer" unique_id=1740910587]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -31.0
+offset_top = -31.0
+grow_horizontal = 0
+grow_vertical = 0
+texture = ExtResource("2_pm8p5")
+expand_mode = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="HandleContainer" unique_id=974296661]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.0
+offset_top = -21.5
+offset_right = 48.0
+offset_bottom = 21.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_h550r")
+
+[node name="TransformLabel" type="Label" parent="HandleContainer/PanelContainer" unique_id=1640843169]
+unique_name_in_owner = true
+layout_mode = 2
+text = "W:0 H:0
+X:0 Y:0"
+label_settings = SubResource("LabelSettings_burcd")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TransformLockIcon" type="TextureRect" parent="HandleContainer/PanelContainer" unique_id=456834687]
+unique_name_in_owner = true
+visible = false
+modulate = Color(0.86898494, 0.8689849, 0.8689849, 1)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("4_5e2ui")
+
+[connection signal="resized" from="." to="." method="_on_resized"]
+[connection signal="resized" from="HandleContainer" to="HandleContainer" method="_on_resized"]
+[connection signal="gui_input" from="HandleContainer/Background" to="." method="_on_background_gui_input"]
+[connection signal="gui_input" from="HandleContainer/Handle" to="." method="_on_br_handle_gui_input"]
