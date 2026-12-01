@@ -271,6 +271,9 @@ func _add_cue(p_cue: Cue, p_no_signal: bool = false) -> bool:
 	if p_cue in _cues:
 		return false
 	
+	if not p_cue._set_parent(self):
+		return false
+	
 	_cues.append(p_cue)
 	p_cue.delete_requested.connect(_remove_cue)
 	ComponentDB.register_component(p_cue)
@@ -303,6 +306,7 @@ func _remove_cue(p_cue: Cue, p_no_signal: bool = false) -> bool:
 	 
 	_cues.erase(p_cue)
 	p_cue.delete_requested.disconnect(_remove_cue)
+	p_cue._set_parent(null)
 	
 	Network.deregister_network_object(p_cue.get_settings())
 

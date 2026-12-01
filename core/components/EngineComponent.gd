@@ -44,8 +44,8 @@ var _cid: int = -1
 ## The SettingsManager
 var _settings: SettingsManager = SettingsManager.new()
 
-## The GBC Compatable object that parents this object. Variable name can be arbitrary.
-var _parent_object: EngineComponent
+## Set to store all EngineComponent parents of this object. Variable name can be arbitrary.
+var _parent_objects: Set = Set.new(TYPE_OBJECT)
 
 ## The ChildType for this object. Variable name can be arbitrary.
 var _child_type: ChildManager.ChildType = ChildManager.ChildType.NONE_EXCLUSIVE
@@ -139,9 +139,15 @@ func get_settings() -> SettingsManager:
 	return _settings
 
 
-## Returns the parent object that parents this object
+## Returns the first parent object. 
+## Mutiple parents can exist if ChildMode is NONE_EXCLUSIVE, see get_parent_objects
 func get_parent_object() -> EngineComponent:
-	return _parent_object
+	return _parent_objects.get_at(0) if _parent_objects.size() else null
+
+
+## Returns all parent objects
+func get_parent_objects() -> Array:
+	return _parent_objects.get_as_array()
 
 
 ## Returns the ChildType of this object
@@ -242,6 +248,45 @@ func _set_class_name(p_class_name: String) -> void:
 ## Sets the ChildType for this object
 func _set_child_type(p_child_type: ChildManager.ChildType) -> void:
 	_child_type = p_child_type
+
+
+## Sets the parent object, returns true if it was changed
+## Only works when ChildMode == EXCLUSIVE
+func _set_parent(p_parent: EngineComponent) -> bool:
+	if _child_type != ChildManager.ChildType.EXCLUSIVE:
+		push_error("ChildType must be ChildType.EXCLUSIVE to use _set_parent")
+		return false
+	
+	if _parent_objects.size() and is_instance_valid(p_parent):
+		push_error("This object already has a parent. Use _set_parent(null) to remove")
+		return false
+	
+	_parent_objects.clear()
+	_parent_objects.add(p_parent)
+	
+	return true
+
+
+## Adds a parent object, returns true if it was changed
+## Only works when ChildMode == NONE_EXCLUSIVE
+func _add_parent(p_parent: EngineComponent) -> bool:
+	if _child_type != ChildManager.ChildType.NONE_EXCLUSIVE:
+		push_error("ChildType must be ChildType.NONE_EXCLUSIVE to use _add_parent")
+		return false
+	
+	_parent_objects.add(p_parent)
+	return true
+
+
+## Removes a parent object, returns true if it was changed
+## Only works when ChildMode == NONE_EXCLUSIVE
+func _remove_parent(p_parent: EngineComponent) -> bool:
+	if _child_type != ChildManager.ChildType.NONE_EXCLUSIVE:
+		push_error("ChildType must be ChildType.NONE_EXCLUSIVE to use _remove_parent")
+		return false
+	
+	_parent_objects.remove(p_parent)
+	return true
 
 
 ## Internal: Sets user meta

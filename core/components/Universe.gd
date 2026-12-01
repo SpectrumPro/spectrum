@@ -164,6 +164,9 @@ func _add_output(p_output: DMXOutput, p_no_signal: bool = false) -> bool:
 	if p_output in _outputs.values():
 		return false
 	
+	if not p_output._set_parent(self):
+		return false
+	
 	_outputs[p_output.get_uuid()] = p_output
 	
 	p_output.delete_requested.connect(_remove_output)
@@ -195,6 +198,7 @@ func _remove_output(p_output: DMXOutput, p_no_signal: bool = false, p_delete: bo
 	
 	_outputs.erase(p_output.get_uuid())
 	p_output.delete_requested.disconnect(_remove_output)
+	p_output._set_parent(null)
 	
 	if not p_no_signal:
 		outputs_removed.emit([p_output])
@@ -222,7 +226,10 @@ func _remove_outputs(p_outputs: Array, p_no_signal: bool = false, p_delete: bool
 func _add_fixture(p_fixture: DMXFixture, p_channel: int = -1, p_no_signal: bool = false) -> bool:
 	if p_fixture in _fixtures.values():
 		return false
-
+	
+	if not p_fixture._add_parent(self):
+		return false
+	
 	var fixture_channel: int = p_fixture.get_channel() if p_channel == -1 else p_channel
 	p_fixture._set_channel(fixture_channel, p_no_signal)
 	p_fixture._set_universe(self, p_no_signal)
@@ -261,6 +268,7 @@ func _remove_fixture(p_fixture: DMXFixture, p_no_signal: bool = false, p_delete:
 	
 	_fixtures.erase(p_fixture.get_uuid())
 	p_fixture.delete_requested.disconnect(_remove_fixture)
+	p_fixture._remove_parent(self)
 	
 	if _fixture_channels.has(p_fixture.get_channel()):
 		_fixture_channels[p_fixture.get_channel()].erase(p_fixture)
